@@ -369,7 +369,6 @@
 .fc-body { padding: 24px; }
 .fc-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
 .fc-header h3 { font-size: 17px; font-weight: 700; }
-.fc-rating { display: flex; align-items: center; gap: 5px; color: #f5a623; font-weight: 600; font-size: 14px; }
 .fc-tagline { font-size: 12px; color: #b0b0b0; margin-bottom: 10px; }
 .fc-price { font-size: 26px; font-weight: 800; color: var(--primary); margin-bottom: 18px; }
 .fc-price span { font-size: 14px; color: #b0b0b0; font-weight: 400; }

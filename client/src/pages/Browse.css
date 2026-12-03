@@ -202,7 +202,6 @@
 .car-card-body { padding: 20px; }
 .car-card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
 .car-card-top h3 { font-size: 17px; font-weight: 700; }
-.car-rating { display: flex; align-items: center; gap: 4px; font-size: 13px; color: #f5a623; font-weight: 600; white-space: nowrap; }
 
 .car-specs {
   display: flex;

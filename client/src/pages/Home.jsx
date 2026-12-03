@@ -1,7 +1,8 @@
 import { useNavigate } from 'react-router-dom';
-import { Search, MapPin, Calendar, Shield, Zap, Headphones, Star, ArrowRight, Car, Phone } from 'lucide-react';
+import { Search, MapPin, Calendar, Shield, Zap, Headphones, ArrowRight, Car, Phone } from 'lucide-react';
 import { useCars, formatINR } from '../context/CarContext';
 import { useState } from 'react';
+import { getTodayDate } from '../utils/date';
 import './Home.css';
 
 export default function Home() {
@@ -9,13 +10,14 @@ export default function Home() {
   const { cars } = useCars();
   const [pickup, setPickup] = useState('');
   const [returnDate, setReturnDate] = useState('');
+  const today = getTodayDate();
 
   const featured = cars.filter(c => c.available).slice(0, 3);
 
   const handleSearch = (e) => {
     e.preventDefault();
-    if (!pickup || !returnDate) {
-      alert('Please select pickup and return dates');
+    if (!pickup || !returnDate || pickup < today || returnDate < pickup) {
+      alert('Please select valid pickup and return dates');
       return;
     }
     localStorage.setItem('drivemate_pickup_date', pickup);
@@ -44,7 +46,11 @@ export default function Home() {
                 <Calendar size={18} className="field-icon" />
                 <div className="field-info">
                   <label>Pickup Date</label>
-                  <input type="date" value={pickup} onChange={e => setPickup(e.target.value)} required />
+                  <input type="date" value={pickup} min={today} onChange={e => {
+                    if (e.target.value < today) return;
+                    setPickup(e.target.value);
+                    setReturnDate(current => current && current < e.target.value ? e.target.value : current);
+                  }} required />
                 </div>
               </div>
               <div className="search-divider"></div>
@@ -52,7 +58,10 @@ export default function Home() {
                 <Calendar size={18} className="field-icon" />
                 <div className="field-info">
                   <label>Return Date</label>
-                  <input type="date" value={returnDate} onChange={e => setReturnDate(e.target.value)} required />
+                  <input type="date" value={returnDate} min={pickup || today} onChange={e => {
+                    if (e.target.value < (pickup || today)) return;
+                    setReturnDate(e.target.value);
+                  }} required />
                 </div>
               </div>
               <button type="submit" className="btn-primary search-btn">
@@ -61,7 +70,7 @@ export default function Home() {
             </form>
 
             <div className="hero-stats">
-              {[['500+', 'Cars for Rent'], ['50K+', 'Happy Renters'], ['100+', 'Cities'], ['4.9★', 'Rating']].map(([v, l]) => (
+              {[['500+', 'Cars for Rent'], ['50K+', 'Happy Renters'], ['100+', 'Cities']].map(([v, l]) => (
                 <div key={l} className="stat">
                   <span className="stat-val">{v}</span>
                   <span className="stat-label">{l}</span>
@@ -156,7 +165,6 @@ export default function Home() {
                 <div className="fc-body">
                   <div className="fc-header">
                     <h3>{car.name}</h3>
-                    <div className="fc-rating"><Star size={14} fill="#f5a623" color="#f5a623" /> {car.rating}</div>
                   </div>
                   <p className="fc-tagline">Min. age {car.minAge} · {car.mileageLimit}</p>
                   <div className="fc-price">{formatINR(car.pricePerDay)}<span>/day</span></div>

@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { Star, Users, Fuel, Zap, Bluetooth, MapPin, Camera, Thermometer, Wind, Calendar } from 'lucide-react';
+import { Users, Fuel, Zap, Bluetooth, MapPin, Camera, Thermometer, Wind, Calendar } from 'lucide-react';
 import { useCars, formatINR } from '../context/CarContext';
+import { getTodayDate } from '../utils/date';
 import './CarDetail.css';
 
 const EXTRA_FEATURES = [
@@ -13,12 +14,6 @@ const EXTRA_FEATURES = [
   { icon: <Zap size={18} />, label: 'Fast Charge' },
 ];
 
-const REVIEWS = [
-  { name: 'Arjun Sharma', rating: 5, date: 'Feb 2024', text: 'Amazing rental experience! The car was in perfect condition and the pick-up process was super smooth. Will use Drive Mate again!' },
-  { name: 'Priya Mehta', rating: 5, date: 'Jan 2024', text: 'Booked the Porsche Cayenne for a weekend trip to Goa. Incredible car, zero issues, and the return process was effortless.' },
-  { name: 'Rohan Kapoor', rating: 4, date: 'Dec 2023', text: 'Great selection of premium rental cars. Competitive pricing and very helpful support team. Highly recommend!' },
-];
-
 export default function CarDetail() {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -26,6 +21,7 @@ export default function CarDetail() {
   const car = cars.find(c => (c._id && String(c._id) === id) || (c.id && String(c.id) === id));
   const [pickup, setPickup] = useState('');
   const [returnDate, setReturnDate] = useState('');
+  const today = getTodayDate();
 
   const days = pickup && returnDate
     ? Math.max(1, Math.ceil((new Date(returnDate) - new Date(pickup)) / 86400000))
@@ -34,6 +30,19 @@ export default function CarDetail() {
   const totalAmount = car.pricePerDay * days;
 
   if (!car) return <div style={{ padding: '120px 24px', textAlign: 'center' }}>Car not found.</div>;
+
+  const handlePickupChange = (e) => {
+    const date = e.target.value;
+    if (date && date < today) return;
+    setPickup(date);
+    setReturnDate(current => current && current < date ? date : current);
+  };
+
+  const handleReturnChange = (e) => {
+    const date = e.target.value;
+    if (date && date < (pickup || today)) return;
+    setReturnDate(date);
+  };
 
   return (
     <main className="detail-page">
@@ -89,13 +98,6 @@ export default function CarDetail() {
               <div className="detail-header">
                 <div>
                   <h1 className="detail-car-name">{car.name}</h1>
-                  <div className="detail-rating">
-                    {[...Array(5)].map((_, i) => (
-                      <Star key={i} size={16} fill={i < Math.floor(car.rating) ? '#f5a623' : 'transparent'} color="#f5a623" />
-                    ))}
-                    <span>{car.rating}</span>
-                    <span className="review-count">({car.reviews} reviews)</span>
-                  </div>
                 </div>
                 <div className="detail-price-tag">
                   <span className="dp-price">{formatINR(car.pricePerDay)}</span>
@@ -123,11 +125,11 @@ export default function CarDetail() {
               <div className="date-pickers">
                 <div className="date-field">
                   <label><Calendar size={15} /> Pickup Date</label>
-                  <input type="date" value={pickup} onChange={e => setPickup(e.target.value)} />
+                  <input type="date" value={pickup} min={today} onChange={handlePickupChange} />
                 </div>
                 <div className="date-field">
                   <label><Calendar size={15} /> Return Date</label>
-                  <input type="date" value={returnDate} onChange={e => setReturnDate(e.target.value)} />
+                  <input type="date" value={returnDate} min={pickup || today} onChange={handleReturnChange} />
                 </div>
               </div>
 
@@ -147,26 +149,6 @@ export default function CarDetail() {
           </div>
         </div>
 
-        <section className="reviews-section">
-          <h2>Customer <span className="gradient-text">Reviews</span></h2>
-          <div className="reviews-grid">
-            {REVIEWS.map(r => (
-              <div key={r.name} className="review-card card">
-                <div className="rv-header">
-                  <div className="rv-avatar">{r.name[0]}</div>
-                  <div>
-                    <div className="rv-name">{r.name}</div>
-                    <div className="rv-date">{r.date}</div>
-                  </div>
-                  <div className="rv-rating">
-                    {[...Array(r.rating)].map((_, i) => <Star key={i} size={13} fill="#f5a623" color="#f5a623" />)}
-                  </div>
-                </div>
-                <p className="rv-text">{r.text}</p>
-              </div>
-            ))}
-          </div>
-        </section>
       </div>
     </main>
   );

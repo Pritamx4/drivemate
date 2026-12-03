@@ -2,6 +2,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { CheckCircle, Car, CreditCard, Shield, RefreshCw, MessageCircle, Calendar } from 'lucide-react';
 import { useCars, formatINR } from '../context/CarContext';
+import { getTodayDate } from '../utils/date';
 import './Booking.css';
 
 export default function Booking() {
@@ -14,19 +15,22 @@ export default function Booking() {
     fullName: '', email: '', phone: '', address: '',
     license: '', pickupDate: '', returnDate: '',
   });
+  const today = getTodayDate();
 
   useEffect(() => {
     // Auto-fill dates from search
     const storedPickup = localStorage.getItem('drivemate_pickup_date');
     const storedReturn = localStorage.getItem('drivemate_return_date');
     if (storedPickup || storedReturn) {
+      const pickupDate = storedPickup && storedPickup >= today ? storedPickup : '';
+      const returnDate = storedReturn && storedReturn >= (pickupDate || today) ? storedReturn : '';
       setForm(prev => ({
         ...prev,
-        pickupDate: storedPickup || '',
-        returnDate: storedReturn || ''
+        pickupDate,
+        returnDate
       }));
     }
-  }, []);
+  }, [today]);
 
   const days = form.pickupDate && form.returnDate
     ? Math.max(1, Math.ceil((new Date(form.returnDate) - new Date(form.pickupDate)) / 86400000))
@@ -34,7 +38,18 @@ export default function Booking() {
 
   const total = car.pricePerDay * days;
 
-  const handleChange = e => setForm({ ...form, [e.target.name]: e.target.value });
+  const handleChange = e => {
+    const { name, value } = e.target;
+    if (name === 'phone') {
+      setForm(prev => ({ ...prev, phone: value.replace(/\D/g, '').slice(0, 10) }));
+      return;
+    }
+    setForm(prev => ({
+      ...prev,
+      [name]: value,
+      ...(name === 'pickupDate' && prev.returnDate && prev.returnDate < value ? { returnDate: value } : {}),
+    }));
+  };
 
   const [loading, setLoading] = useState(false);
 
@@ -85,7 +100,7 @@ export default function Booking() {
       } else {
         alert('Booking failed: ' + (data.message || 'Server error'));
       }
-    } catch (err) {
+    } catch {
       alert('Could not connect to server. Please try again.');
     } finally {
       setLoading(false);
@@ -155,7 +170,8 @@ export default function Booking() {
                 </div>
                 <div className="form-field">
                   <label>Phone Number *</label>
-                  <input name="phone" placeholder="+91 98765 43210" value={form.phone} onChange={handleChange} required />
+                  <input name="phone" type="tel" inputMode="numeric" pattern="[0-9]{10}" maxLength={10}
+                    placeholder="9876543210" value={form.phone} onChange={handleChange} required />
                 </div>
                 <div className="form-field">
                   <label>Email Address</label>
@@ -177,18 +193,18 @@ export default function Booking() {
               <div className="form-grid">
                 <div className="form-field">
                   <label>Pickup Date *</label>
-                  <input name="pickupDate" type="date" value={form.pickupDate} onChange={handleChange} required min={new Date().toISOString().split('T')[0]} />
+                  <input name="pickupDate" type="date" value={form.pickupDate} onChange={handleChange} required min={today} />
                 </div>
                 <div className="form-field">
                   <label>Return Date *</label>
-                  <input name="returnDate" type="date" value={form.returnDate} onChange={handleChange} required min={form.pickupDate || new Date().toISOString().split('T')[0]} />
+                  <input name="returnDate" type="date" value={form.returnDate} onChange={handleChange} required min={form.pickupDate || today} />
                 </div>
               </div>
             </div>
 
-            <button type="submit" className="btn-primary pay-btn">
+            <button type="submit" className="btn-primary pay-btn" disabled={loading}>
               <MessageCircle size={18} />
-              Send Booking Request on WhatsApp
+              {loading ? 'Sending Booking Request...' : 'Send Booking Request on WhatsApp'}
             </button>
             <p className="wa-note">Clicking this will open WhatsApp with your booking details pre-filled. The owner will contact you to confirm.</p>
           </div>
