@@ -69,14 +69,6 @@ export default function Home() {
               </button>
             </form>
 
-            <div className="hero-stats">
-              {[['500+', 'Cars for Rent'], ['50K+', 'Happy Renters'], ['100+', 'Cities']].map(([v, l]) => (
-                <div key={l} className="stat">
-                  <span className="stat-val">{v}</span>
-                  <span className="stat-label">{l}</span>
-                </div>
-              ))}
-            </div>
           </div>
 
           <div className="hero-car-image animate-fade">
