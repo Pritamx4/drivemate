@@ -104,16 +104,6 @@
 
 .search-btn { border-radius: 12px !important; padding: 14px 28px !important; white-space: nowrap; }
 
-/* Stats */
-.hero-stats {
-  display: flex;
-  gap: 32px;
-}
-
-.stat { display: flex; flex-direction: column; gap: 2px; }
-.stat-val { font-family: var(--font-tech); font-size: 24px; font-weight: 700; color: var(--white); }
-.stat-label { font-family: var(--font-main); font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
-
 /* Hero Car Image */
 .hero-car-image {
   display: flex;
@@ -406,7 +396,6 @@
   .curved-svg-text { font-size: 13px; }
 
   .hero-sub { margin-left: auto; margin-right: auto; }
-  .hero-stats { justify-content: center; flex-wrap: wrap; gap: 20px; }
   .search-card { 
     flex-direction: column; 
     padding: 20px; 
