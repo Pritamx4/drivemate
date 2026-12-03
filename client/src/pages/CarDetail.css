@@ -113,10 +113,6 @@
 
 .detail-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; }
 .detail-car-name { font-size: 28px; font-weight: 800; margin-bottom: 8px; }
-.detail-rating { display: flex; align-items: center; gap: 5px; }
-.detail-rating span { font-size: 14px; font-weight: 600; color: #f5a623; }
-.review-count { color: #b0b0b0 !important; font-weight: 400 !important; }
-
 .detail-price-tag { text-align: right; }
 .dp-price { font-size: 38px; font-weight: 900; color: var(--primary); }
 .dp-per { font-size: 15px; color: #b0b0b0; }
@@ -222,29 +218,8 @@
 
 .book-car-btn { width: 100%; justify-content: center; font-size: 17px !important; padding: 16px !important; }
 
-/* Reviews */
-.reviews-section { margin-top: 20px; }
-.reviews-section h2 { font-size: 30px; font-weight: 800; margin-bottom: 24px; }
-.reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-
-.review-card { padding: 22px; }
-.rv-header { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
-.rv-avatar {
-  width: 42px; height: 42px;
-  border-radius: 50%;
-  background: var(--gradient-primary);
-  display: flex; align-items: center; justify-content: center;
-  font-weight: 700; font-size: 16px;
-  flex-shrink: 0;
-}
-.rv-name { font-weight: 700; font-size: 15px; }
-.rv-date { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
-.rv-rating { display: flex; gap: 3px; margin-left: auto; flex-shrink: 0; }
-.rv-text { font-size: 14px; color: var(--text-muted); line-height: 1.7; }
-
 @media (max-width: 900px) {
   .detail-layout { grid-template-columns: 1fr; }
-  .reviews-grid { grid-template-columns: 1fr; }
   .features-list { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 600px) {

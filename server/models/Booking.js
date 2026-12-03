@@ -5,7 +5,11 @@ const bookingSchema = new mongoose.Schema({
   carName: { type: String, required: true },
   fullName: { type: String, required: true },
   email: { type: String },
-  phone: { type: String, required: true },
+  phone: {
+    type: String,
+    required: true,
+    match: [/^\d{10}$/, 'Phone number must be exactly 10 digits'],
+  },
   address: { type: String, required: true },
   license: { type: String, required: true },
   pickupDate: { type: String, required: true },

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Search, SlidersHorizontal, Star, Fuel, Users, Zap, ArrowRight, Plus, Minus } from 'lucide-react';
+import { Search, SlidersHorizontal, Fuel, Users, Zap, ArrowRight, Plus, Minus } from 'lucide-react';
 import { useCars, formatINR } from '../context/CarContext';
 import './Browse.css';
 
@@ -29,7 +29,6 @@ export default function Browse() {
     .sort((a, b) => {
       if (sortBy === 'Price: Low to High') return a.pricePerDay - b.pricePerDay;
       if (sortBy === 'Price: High to Low') return b.pricePerDay - a.pricePerDay;
-      if (sortBy === 'Rating') return b.rating - a.rating;
       return 0;
     });
 
@@ -110,7 +109,7 @@ export default function Browse() {
                 onChange={e => setSearch(e.target.value)} />
             </div>
             <select className="sort-select" value={sortBy} onChange={e => setSortBy(e.target.value)}>
-              {['Recommended', 'Price: Low to High', 'Price: High to Low', 'Rating'].map(o => (
+              {['Recommended', 'Price: Low to High', 'Price: High to Low'].map(o => (
                 <option key={o}>{o}</option>
               ))}
             </select>
@@ -134,7 +133,6 @@ export default function Browse() {
                   <div className="car-card-body">
                     <div className="car-card-top">
                       <h3>{car.name}</h3>
-                      <span className="car-rating"><Star size={13} fill="#f5a623" color="#f5a623" /> {car.rating} ({car.reviews})</span>
                     </div>
                     <div className="car-specs">
                       <span><Users size={14} /> {car.seats}</span>

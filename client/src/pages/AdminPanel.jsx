@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Car, Plus, Trash2, Eye, EyeOff, LogOut, LayoutDashboard, Star, ShieldCheck, CheckCircle, XCircle, Camera } from 'lucide-react';
+import { Car, Plus, Trash2, Eye, EyeOff, LogOut, LayoutDashboard, ClipboardList, Clock3, ShieldCheck, CheckCircle, XCircle, Camera, Pencil, Check, X } from 'lucide-react';
 import { useCars, formatINR } from '../context/CarContext';
 import { adminLogout } from '../components/PrivateRoute';
 import './AdminPanel.css';
@@ -23,7 +23,7 @@ const getImageUrl = (image) => {
 };
 
 export default function AdminPanel() {
-  const { cars, loading, addCar, removeCar, toggleAvailability } = useCars();
+  const { cars, loading, addCar, removeCar, updateCar, toggleAvailability } = useCars();
   const navigate = useNavigate();
   const [showAdd, setShowAdd] = useState(false);
   const [form, setForm] = useState(EMPTY_FORM);
@@ -34,6 +34,9 @@ export default function AdminPanel() {
   const [deleteConfirm, setDeleteConfirm] = useState(null);
   const [successMsg, setSuccessMsg] = useState('');
   const [uploading, setUploading] = useState(false);
+  const [editingPriceId, setEditingPriceId] = useState(null);
+  const [priceDraft, setPriceDraft] = useState('');
+  const [priceSaving, setPriceSaving] = useState(false);
 
   const showSuccess = (msg) => {
     setSuccessMsg(msg);
@@ -142,6 +145,25 @@ export default function AdminPanel() {
     showSuccess('🗑️ Car removed from fleet.');
   };
 
+  const handleUpdatePrice = async (car) => {
+    const pricePerDay = Number(priceDraft);
+    if (!Number.isFinite(pricePerDay) || pricePerDay < 1) {
+      setAdminError('Enter a valid price greater than zero.');
+      return;
+    }
+
+    setPriceSaving(true);
+    setAdminError('');
+    const updated = await updateCar(car.id, { pricePerDay });
+    setPriceSaving(false);
+    if (updated) {
+      setEditingPriceId(null);
+      showSuccess(`${car.name} price updated.`);
+    } else {
+      setAdminError(`Failed to update ${car.name}'s price.`);
+    }
+  };
+
   const filteredCars = cars.filter(c => {
     if (activeTab === 'available') return c.isAvailable;
     if (activeTab === 'unavailable') return !c.isAvailable;
@@ -171,7 +193,7 @@ export default function AdminPanel() {
         </div>
         <nav className="as-nav">
           <button className={`as-nav-item ${activeTab !== 'bookings' ? 'active' : ''}`} onClick={() => setActiveTab('all')}><LayoutDashboard size={18} /> Dashboard</button>
-          <button className={`as-nav-item ${activeTab === 'bookings' ? 'active' : ''}`} onClick={() => { setActiveTab('bookings'); fetchBookings(); }}><Star size={18} /> Bookings</button>
+          <button className={`as-nav-item ${activeTab === 'bookings' ? 'active' : ''}`} onClick={() => { setActiveTab('bookings'); fetchBookings(); }}><ClipboardList size={18} /> Bookings</button>
           <button className="as-nav-item" onClick={() => navigate('/')}><Car size={18} /> View Site</button>
         </nav>
         <button className="as-logout" onClick={() => { adminLogout(); navigate('/admin-login'); }}>
@@ -182,7 +204,7 @@ export default function AdminPanel() {
       {/* Mobile Bottom Nav */}
       <div className="admin-mobile-nav">
         <button className={`am-nav-item ${activeTab !== 'bookings' ? 'active' : ''}`} onClick={() => setActiveTab('all')}><LayoutDashboard size={20} /></button>
-        <button className={`am-nav-item ${activeTab === 'bookings' ? 'active' : ''}`} onClick={() => { setActiveTab('bookings'); fetchBookings(); }}><Star size={20} /></button>
+        <button className={`am-nav-item ${activeTab === 'bookings' ? 'active' : ''}`} onClick={() => { setActiveTab('bookings'); fetchBookings(); }}><ClipboardList size={20} /></button>
         <button className="am-nav-item" onClick={() => navigate('/')}><Car size={20} /></button>
         <button className="am-nav-item am-logout-btn" onClick={() => { adminLogout(); navigate('/admin-login'); }}>
           <LogOut size={20} />
@@ -209,7 +231,7 @@ export default function AdminPanel() {
         {/* Stats */}
         <div className="admin-stats" style={{ gridTemplateColumns: activeTab === 'bookings' ? 'repeat(4, 1fr)' : 'repeat(3, 1fr)' }}>
           {activeTab === 'bookings' ? [
-            { label: 'Pending', value: bookingStats.pending, icon: <Star size={22} />, color: 'amber' },
+            { label: 'Pending', value: bookingStats.pending, icon: <Clock3 size={22} />, color: 'amber' },
             { label: 'Confirmed', value: bookingStats.confirmed, icon: <ShieldCheck size={22} />, color: 'blue' },
             { label: 'Completed', value: bookingStats.completed, icon: <CheckCircle size={22} />, color: 'green' },
             { label: 'Cancelled', value: bookingStats.cancelled, icon: <XCircle size={22} />, color: 'red' },
@@ -224,7 +246,7 @@ export default function AdminPanel() {
           ))
             : [
               { label: 'Total Cars', value: stats.total, icon: <Car size={22} />, color: 'blue' },
-              { label: 'Pending Bookings', value: bookingStats.pending, icon: <Star size={22} />, color: 'amber' },
+              { label: 'Pending Bookings', value: bookingStats.pending, icon: <Clock3 size={22} />, color: 'amber' },
               { label: 'Unavailable', value: stats.unavailable, icon: <EyeOff size={22} />, color: 'red' },
             ].map(s => (
               <div key={s.label} className={`stat-card card stat-${s.color}`}>
@@ -308,7 +330,6 @@ export default function AdminPanel() {
                   <th>Car</th>
                   <th>Category</th>
                   <th>Price/Day</th>
-                  <th>Rating</th>
                   <th>Status</th>
                   <th>Actions</th>
                 </tr>
@@ -326,12 +347,39 @@ export default function AdminPanel() {
                       </div>
                     </td>
                     <td data-label="Category"><span className="badge">{car.category}</span></td>
-                    <td data-label="Price/Day" className="price-cell">{formatINR(car.pricePerDay)}</td>
-                    <td data-label="Rating">
-                      <span className="rating-cell">
-                        <Star size={13} fill="#f5a623" color="#f5a623" />
-                        {car.rating > 0 ? car.rating : 'New'}
-                      </span>
+                    <td data-label="Price/Day" className="price-cell">
+                      {editingPriceId === car.id ? (
+                        <div className="price-editor">
+                          <input
+                            type="number"
+                            aria-label={`Price per day for ${car.name}`}
+                            min="1"
+                            step="1"
+                            value={priceDraft}
+                            onChange={e => setPriceDraft(e.target.value)}
+                          />
+                          <button className="icon-btn show-btn" type="button" title="Save price"
+                            disabled={priceSaving} onClick={() => handleUpdatePrice(car)}>
+                            <Check size={16} />
+                          </button>
+                          <button className="icon-btn delete-btn" type="button" title="Cancel price edit"
+                            disabled={priceSaving} onClick={() => setEditingPriceId(null)}>
+                            <X size={16} />
+                          </button>
+                        </div>
+                      ) : (
+                        <div className="price-display">
+                          <span>{formatINR(car.pricePerDay)}</span>
+                          <button className="icon-btn edit-price-btn" type="button" title={`Edit ${car.name} price`}
+                            onClick={() => {
+                              setEditingPriceId(car.id);
+                              setPriceDraft(String(car.pricePerDay));
+                              setAdminError('');
+                            }}>
+                            <Pencil size={14} />
+                          </button>
+                        </div>
+                      )}
                     </td>
                     <td data-label="Status">
                       <span className={`status-badge ${car.isAvailable ? 'avail' : 'unavail'}`}>
