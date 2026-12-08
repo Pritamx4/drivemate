@@ -1,6 +1,7 @@
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { useEffect } from 'react';
 import { CarProvider } from './context/CarContext';
+import { ThemeProvider } from './context/ThemeContext';
 import Navbar from './components/Navbar';
 import PrivateRoute from './components/PrivateRoute';
 import Home from './pages/Home';
@@ -37,40 +38,42 @@ function ScrollToHash() {
 
 function App() {
   return (
-    <CarProvider>
-      <Router>
-        <ScrollToHash />
-        <Routes>
-          {/* Admin login — public */}
-          <Route path="/admin-login" element={<AdminLogin />} />
+    <ThemeProvider>
+      <CarProvider>
+        <Router>
+          <ScrollToHash />
+          <Routes>
+            {/* Admin login — public */}
+            <Route path="/admin-login" element={<AdminLogin />} />
 
-          {/* Admin dashboard — protected by PrivateRoute */}
-          <Route
-            path="/admin"
-            element={
-              <PrivateRoute>
-                <AdminPanel />
-              </PrivateRoute>
-            }
-          />
+            {/* Admin dashboard — protected by PrivateRoute */}
+            <Route
+              path="/admin"
+              element={
+                <PrivateRoute>
+                  <AdminPanel />
+                </PrivateRoute>
+              }
+            />
 
-          {/* Public site — all pages share the Navbar and Footer */}
-          <Route path="/*" element={
-            <>
-              <Navbar />
-              <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/cars" element={<Browse />} />
-                <Route path="/cars/:id" element={<CarDetail />} />
-                <Route path="/booking/:id" element={<Booking />} />
-                <Route path="/confirmation" element={<Confirmation />} />
-              </Routes>
-              <Footer />
-            </>
-          } />
-        </Routes>
-      </Router>
-    </CarProvider>
+            {/* Public site — all pages share the Navbar and Footer */}
+            <Route path="/*" element={
+              <>
+                <Navbar />
+                <Routes>
+                  <Route path="/" element={<Home />} />
+                  <Route path="/cars" element={<Browse />} />
+                  <Route path="/cars/:id" element={<CarDetail />} />
+                  <Route path="/booking/:id" element={<Booking />} />
+                  <Route path="/confirmation" element={<Confirmation />} />
+                </Routes>
+                <Footer />
+              </>
+            } />
+          </Routes>
+        </Router>
+      </CarProvider>
+    </ThemeProvider>
   );
 }
 

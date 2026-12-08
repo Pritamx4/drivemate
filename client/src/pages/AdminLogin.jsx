@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Car, LogIn, Eye, EyeOff } from 'lucide-react';
+import { Car, LogIn, Eye, EyeOff, AlertTriangle, ArrowLeft } from 'lucide-react';
 import { adminLogin, isAdminLoggedIn } from '../components/PrivateRoute';
+import ThemeToggle from '../components/ThemeToggle';
 import './AdminLogin.css';
 
 export default function AdminLogin() {
@@ -47,6 +48,9 @@ export default function AdminLogin() {
 
   return (
     <div className="adminlogin-page">
+      <div className="al-theme-corner">
+        <ThemeToggle />
+      </div>
       <div className="adminlogin-card">
         <div className="al-logo-wrap">
           <div className="al-logo-icon"><Car size={28} /></div>
@@ -86,7 +90,12 @@ export default function AdminLogin() {
             </div>
           </div>
 
-          {error && <div className="al-error">⚠️ {error}</div>}
+          {error && (
+            <div className="al-error">
+              <AlertTriangle size={15} />
+              <span>{error}</span>
+            </div>
+          )}
 
           <button type="submit" className="btn-primary al-btn" disabled={loading}>
             {loading
@@ -96,7 +105,7 @@ export default function AdminLogin() {
         </form>
 
         <button className="al-back-link" onClick={() => navigate('/')}>
-          ← Back to DriveMate
+          <ArrowLeft size={14} /> Back to DriveMate
         </button>
       </div>
     </div>

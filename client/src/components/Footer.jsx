@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Car, Instagram, Twitter, Mail, Phone, MapPin, Plus, Minus } from 'lucide-react';
+import { Car, Instagram, Youtube, Mail, Phone, MapPin, Plus, Minus } from 'lucide-react';
 import { API_BASE_URL } from '../config.js';
 import './Footer.css';
 
@@ -47,7 +47,7 @@ export default function Footer() {
                 </svg>
               </button>
               <button className="social-btn" onClick={() => window.open("https://www.instagram.com/drive_mate/", "_blank")} aria-label="Instagram"><Instagram size={18} /></button>
-              <button className="social-btn" onClick={() => window.open("https://www.youtube.com/@drive_mate/", "_blank")} aria-label="Twitter"><Twitter size={18} /></button>
+              <button className="social-btn" onClick={() => window.open("https://www.youtube.com/@drive_mate/", "_blank")} aria-label="YouTube"><Youtube size={18} /></button>
             </div>
           </div>
 

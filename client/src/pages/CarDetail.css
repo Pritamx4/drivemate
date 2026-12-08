@@ -5,27 +5,26 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  color: var(--text-muted);
+  color: var(--muted);
   font-size: 14px;
-  margin-bottom: 28px;
+  margin-bottom: 24px;
 }
 .breadcrumb button {
   background: none;
-  color: var(--text-muted);
+  color: var(--muted);
   font-size: 14px;
-  transition: color 0.2s;
+  transition: color var(--transition);
 }
-.breadcrumb button:hover { color: var(--primary); }
-.bc-current { color: var(--white); font-weight: 600; }
+.breadcrumb button:hover { color: var(--accent); }
+.bc-current { color: var(--text); font-weight: 600; }
 
 .detail-layout {
   display: grid;
-  grid-template-columns: 1fr 480px;
+  grid-template-columns: 1fr 460px;
   gap: 28px;
-  margin-bottom: 60px;
+  margin-bottom: 48px;
 }
 
-/* Left */
 .detail-left { display: flex; flex-direction: column; gap: 20px; }
 
 .detail-car-showcase {
@@ -35,53 +34,46 @@
   justify-content: center;
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, #050505, #000000);
+  background: var(--surface-alt);
   padding: 16px;
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  border: 1px solid var(--border);
 }
-.detail-cat { position: absolute; top: 20px; left: 20px; }
+.detail-cat { position: absolute; top: 18px; left: 18px; z-index: 2; }
 .detail-car-real-img {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  filter: drop-shadow(0 10px 40px rgba(0, 212, 255, 0.25));
-  transition: transform 0.5s ease;
+  transition: transform 0.25s ease;
 }
-.detail-car-showcase:hover .detail-car-real-img { transform: scale(1.04); }
-.detail-glow {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 50% 60%, rgba(0, 212, 255, 0.12), transparent 70%);
-}
+.detail-car-showcase:hover .detail-car-real-img { transform: scale(1.02); }
 
 .unavail-banner {
-  background: rgba(245, 166, 35, 0.08);
-  border: 1px solid rgba(245, 166, 35, 0.2);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: color-mix(in oklab, var(--warning) 10%, transparent);
+  border: 1px solid color-mix(in oklab, var(--warning) 30%, transparent);
   border-radius: 10px;
-  padding: 14px 20px;
-  color: #f5a623;
+  padding: 14px 18px;
+  color: var(--warning);
   font-size: 14px;
   font-weight: 500;
   margin-bottom: 20px;
-  backdrop-filter: blur(8px);
 }
 
-.detail-desc {
-  padding: 24px;
-  background: var(--glass-bg);
-  backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--glass-border);
-}
-.detail-desc h3 { font-size: 17px; font-weight: 700; margin-bottom: 12px; }
-.detail-desc p { color: var(--text-muted); font-size: 15px; line-height: 1.8; margin-bottom: 16px; }
+.detail-desc { padding: 24px; }
+.detail-desc h3 { font-size: 17px; font-weight: 700; margin-bottom: 10px; }
+.detail-desc p { color: var(--muted); font-size: 15px; line-height: 1.7; margin-bottom: 16px; }
 .rental-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 16px;
   font-size: 13px;
-  color: #b0b0b0;
+  color: var(--muted);
 }
+.rental-meta span { display: inline-flex; align-items: center; gap: 6px; }
+.rental-meta svg { color: var(--accent); }
 
 .detail-features-card { padding: 24px; }
 .detail-features-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 16px; }
@@ -95,27 +87,22 @@
   align-items: center;
   gap: 10px;
   font-size: 14px;
-  color: #d1d1d1;
-  padding: 10px;
+  color: var(--text);
+  padding: 10px 12px;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid var(--glass-border);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
 }
-.feat-icon { color: var(--primary); flex-shrink: 0; }
+.feat-icon { color: var(--accent); flex-shrink: 0; display: inline-flex; }
 
 /* Right */
-.detail-info-card {
-  padding: 28px;
-  background: var(--glass-bg);
-  backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--glass-border);
-}
+.detail-info-card { padding: 28px; }
 
-.detail-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; }
-.detail-car-name { font-size: 28px; font-weight: 800; margin-bottom: 8px; }
-.detail-price-tag { text-align: right; }
-.dp-price { font-size: 38px; font-weight: 900; color: var(--primary); }
-.dp-per { font-size: 15px; color: #b0b0b0; }
+.detail-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 20px; }
+.detail-car-name { font-size: 26px; font-weight: 800; margin-bottom: 6px; }
+.detail-price-tag { text-align: right; flex-shrink: 0; }
+.dp-price { font-family: var(--font-tech); font-size: 32px; font-weight: 800; color: var(--accent); }
+.dp-per { font-size: 14px; color: var(--muted); }
 
 .specs-grid {
   display: grid;
@@ -123,20 +110,20 @@
   gap: 12px;
   margin-bottom: 24px;
   padding-bottom: 24px;
-  border-bottom: 1px solid var(--card-border);
+  border-bottom: 1px solid var(--border);
 }
 .spec-box {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 14px;
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid var(--glass-border);
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
   border-radius: 10px;
 }
-.spec-icon { color: var(--primary); }
-.spec-label { font-size: 11px; color: #b0b0b0; text-transform: uppercase; letter-spacing: 0.5px; }
-.spec-val { font-size: 15px; font-weight: 700; margin-top: 2px; }
+.spec-icon { color: var(--accent); display: inline-flex; }
+.spec-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+.spec-val { font-size: 14px; font-weight: 700; margin-top: 2px; color: var(--text); }
 
 .date-pickers { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 20px; }
 .date-field label {
@@ -144,7 +131,7 @@
   align-items: center;
   gap: 6px;
   font-size: 12px;
-  color: #b0b0b0;
+  color: var(--muted);
   text-transform: uppercase;
   letter-spacing: 0.5px;
   margin-bottom: 8px;
@@ -152,21 +139,23 @@
 }
 .date-field input {
   width: 100%;
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid var(--glass-border);
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 8px;
   padding: 11px 14px;
-  color: var(--white);
+  color: var(--text);
   font-size: 14px;
   outline: none;
-  color-scheme: dark;
-  transition: border-color 0.3s;
+  transition: border-color var(--transition), box-shadow var(--transition);
 }
-.date-field input:focus { border-color: var(--primary); }
+.date-field input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 14%, transparent);
+}
 
 .price-summary {
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid var(--glass-border);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
   border-radius: 10px;
   padding: 18px;
   margin-bottom: 20px;
@@ -175,48 +164,20 @@
   display: flex;
   justify-content: space-between;
   font-size: 14px;
-  color: var(--text-muted);
+  color: var(--muted);
   margin-bottom: 10px;
 }
 .ps-row:last-child { margin-bottom: 0; }
 .ps-row.total {
-  color: var(--white);
+  color: var(--text);
   font-weight: 800;
   font-size: 16px;
   padding-top: 12px;
-  border-top: 1px solid var(--card-border);
+  border-top: 1px solid var(--border);
   margin-top: 4px;
 }
 
-/* Locked mandatory fee rows */
-.ps-row.ps-locked {
-  background: rgba(245, 166, 35, 0.04);
-  border-radius: 6px;
-  padding: 5px 6px;
-  margin-bottom: 6px;
-  user-select: none;
-}
-.ps-locked-label {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: nowrap;
-}
-.ps-lock-icon { font-size: 11px; opacity: 0.7; }
-.ps-mandatory-badge {
-  font-size: 10px;
-  font-weight: 700;
-  background: rgba(245, 166, 35, 0.15);
-  color: #f5a623;
-  border: 1px solid rgba(245, 166, 35, 0.3);
-  padding: 1px 7px;
-  border-radius: 20px;
-  letter-spacing: 0.3px;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-.book-car-btn { width: 100%; justify-content: center; font-size: 17px !important; padding: 16px !important; }
+.book-car-btn { width: 100%; justify-content: center; font-size: 16px !important; padding: 15px !important; }
 
 @media (max-width: 900px) {
   .detail-layout { grid-template-columns: 1fr; }
@@ -225,9 +186,7 @@
 @media (max-width: 600px) {
   .detail-page { padding-top: 70px; }
   .detail-car-showcase { height: 260px; }
-  .detail-car-name { font-size: 24px; }
-  .dp-price { font-size: 30px; }
-  .specs-grid { grid-template-columns: 1fr; }
-  .features-list { grid-template-columns: 1fr; }
-  .date-pickers { grid-template-columns: 1fr; }
+  .detail-car-name { font-size: 22px; }
+  .dp-price { font-size: 26px; }
+  .specs-grid, .features-list, .date-pickers { grid-template-columns: 1fr; }
 }

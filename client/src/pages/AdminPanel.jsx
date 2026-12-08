@@ -1,8 +1,27 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Car, Plus, Trash2, Eye, EyeOff, LogOut, LayoutDashboard, ClipboardList, Clock3, ShieldCheck, CheckCircle, XCircle, Camera, Pencil, Check, X } from 'lucide-react';
+import {
+  Car,
+  Plus,
+  Trash2,
+  Eye,
+  EyeOff,
+  LogOut,
+  LayoutDashboard,
+  ClipboardList,
+  Clock3,
+  ShieldCheck,
+  CheckCircle,
+  XCircle,
+  Camera,
+  Pencil,
+  Check,
+  X,
+  AlertTriangle,
+} from 'lucide-react';
 import { useCars, formatINR } from '../context/CarContext';
 import { adminLogout } from '../components/PrivateRoute';
+import ThemeToggle from '../components/ThemeToggle';
 import './AdminPanel.css';
 
 const CATEGORIES = ['Sedan', 'SUV', 'Hatchback', 'Sports', 'Electric', 'Luxury'];
@@ -112,7 +131,7 @@ export default function AdminPanel() {
       });
       if (res.ok) {
         setBookings(bookings.map(b => b._id === id ? { ...b, status: newStatus } : b));
-        showSuccess(`✅ Booking marked as ${newStatus}`);
+        showSuccess(`Booking marked as ${newStatus}`);
         setAdminError('');
       } else {
         const data = await res.json();
@@ -136,13 +155,13 @@ export default function AdminPanel() {
     await addCar(newCar);
     setForm(EMPTY_FORM);
     setShowAdd(false);
-    showSuccess('✅ Car added successfully!');
+    showSuccess('Car added successfully!');
   };
 
   const handleRemove = async (id) => {
     await removeCar(id);
     setDeleteConfirm(null);
-    showSuccess('🗑️ Car removed from fleet.');
+    showSuccess('Car removed from fleet.');
   };
 
   const handleUpdatePrice = async (car) => {
@@ -196,17 +215,21 @@ export default function AdminPanel() {
           <button className={`as-nav-item ${activeTab === 'bookings' ? 'active' : ''}`} onClick={() => { setActiveTab('bookings'); fetchBookings(); }}><ClipboardList size={18} /> Bookings</button>
           <button className="as-nav-item" onClick={() => navigate('/')}><Car size={18} /> View Site</button>
         </nav>
-        <button className="as-logout" onClick={() => { adminLogout(); navigate('/admin-login'); }}>
-          <LogOut size={16} /> Logout
-        </button>
+        <div className="as-footer-actions">
+          <ThemeToggle showLabel className="as-theme-toggle" />
+          <button className="as-logout" onClick={() => { adminLogout(); navigate('/admin-login'); }}>
+            <LogOut size={16} /> Logout
+          </button>
+        </div>
       </aside>
 
       {/* Mobile Bottom Nav */}
       <div className="admin-mobile-nav">
-        <button className={`am-nav-item ${activeTab !== 'bookings' ? 'active' : ''}`} onClick={() => setActiveTab('all')}><LayoutDashboard size={20} /></button>
-        <button className={`am-nav-item ${activeTab === 'bookings' ? 'active' : ''}`} onClick={() => { setActiveTab('bookings'); fetchBookings(); }}><ClipboardList size={20} /></button>
-        <button className="am-nav-item" onClick={() => navigate('/')}><Car size={20} /></button>
-        <button className="am-nav-item am-logout-btn" onClick={() => { adminLogout(); navigate('/admin-login'); }}>
+        <button className={`am-nav-item ${activeTab !== 'bookings' ? 'active' : ''}`} onClick={() => setActiveTab('all')} aria-label="Dashboard"><LayoutDashboard size={20} /></button>
+        <button className={`am-nav-item ${activeTab === 'bookings' ? 'active' : ''}`} onClick={() => { setActiveTab('bookings'); fetchBookings(); }} aria-label="Bookings"><ClipboardList size={20} /></button>
+        <button className="am-nav-item" onClick={() => navigate('/')} aria-label="View Site"><Car size={20} /></button>
+        <ThemeToggle className="am-nav-item" />
+        <button className="am-nav-item am-logout-btn" onClick={() => { adminLogout(); navigate('/admin-login'); }} aria-label="Logout">
           <LogOut size={20} />
         </button>
       </div>
@@ -225,8 +248,18 @@ export default function AdminPanel() {
           )}
         </div>
 
-        {successMsg && <div className="admin-success">{successMsg}</div>}
-        {adminError && <div className="admin-error">{adminError}</div>}
+        {successMsg && (
+          <div className="admin-success">
+            <CheckCircle size={16} />
+            <span>{successMsg}</span>
+          </div>
+        )}
+        {adminError && (
+          <div className="admin-error">
+            <AlertTriangle size={16} />
+            <span>{adminError}</span>
+          </div>
+        )}
 
         {/* Stats */}
         <div className="admin-stats" style={{ gridTemplateColumns: activeTab === 'bookings' ? 'repeat(4, 1fr)' : 'repeat(3, 1fr)' }}>

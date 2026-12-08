@@ -1,5 +1,16 @@
 import { useNavigate } from 'react-router-dom';
-import { Search, MapPin, Calendar, Shield, Zap, Headphones, ArrowRight, Car, Phone } from 'lucide-react';
+import {
+  Search,
+  Compass,
+  Calendar,
+  ShieldCheck,
+  Zap,
+  Headphones,
+  ArrowRight,
+  Car,
+  PhoneCall,
+  Award,
+} from 'lucide-react';
 import { useCars, formatINR } from '../context/CarContext';
 import { useState } from 'react';
 import { getTodayDate } from '../utils/date';
@@ -29,11 +40,14 @@ export default function Home() {
     <main className="home">
       {/* Hero */}
       <section className="hero">
-        <div className="hero-bg-orb orb1"></div>
-        <div className="hero-bg-orb orb2"></div>
+        <div className="hero-bg-orb orb1" aria-hidden="true"></div>
+        <div className="hero-bg-orb orb2" aria-hidden="true"></div>
         <div className="container hero-content">
           <div className="hero-text animate-fade-up">
-            <span className="badge hero-badge">🚗 India's Premium Car Rental</span>
+            <span className="badge hero-badge">
+              <Award size={14} strokeWidth={2} />
+              India&apos;s Curated Car Rental
+            </span>
             <h1 className="hero-title">
               Rent. Drive. <span className="gradient-text">Explore.</span>
             </h1>
@@ -46,11 +60,17 @@ export default function Home() {
                 <Calendar size={18} className="field-icon" />
                 <div className="field-info">
                   <label>Pickup Date</label>
-                  <input type="date" value={pickup} min={today} onChange={e => {
-                    if (e.target.value < today) return;
-                    setPickup(e.target.value);
-                    setReturnDate(current => current && current < e.target.value ? e.target.value : current);
-                  }} required />
+                  <input
+                    type="date"
+                    value={pickup}
+                    min={today}
+                    onChange={e => {
+                      if (e.target.value < today) return;
+                      setPickup(e.target.value);
+                      setReturnDate(current => current && current < e.target.value ? e.target.value : current);
+                    }}
+                    required
+                  />
                 </div>
               </div>
               <div className="search-divider"></div>
@@ -58,33 +78,32 @@ export default function Home() {
                 <Calendar size={18} className="field-icon" />
                 <div className="field-info">
                   <label>Return Date</label>
-                  <input type="date" value={returnDate} min={pickup || today} onChange={e => {
-                    if (e.target.value < (pickup || today)) return;
-                    setReturnDate(e.target.value);
-                  }} required />
+                  <input
+                    type="date"
+                    value={returnDate}
+                    min={pickup || today}
+                    onChange={e => {
+                      if (e.target.value < (pickup || today)) return;
+                      setReturnDate(e.target.value);
+                    }}
+                    required
+                  />
                 </div>
               </div>
               <button type="submit" className="btn-primary search-btn">
-                <Search size={18} /> Find Cars
+                <Search size={17} /> Find Cars
               </button>
             </form>
-
           </div>
 
           <div className="hero-car-image animate-fade">
-            <div className="hero-car-glow"></div>
-            <div className="hero-inner-circle">
-               {/* Curved Text SVG */}
-               <svg viewBox="0 0 200 200" className="hero-curved-text">
-                <path id="circlePath" d="M 100, 100 m -75, 0 a 75,75 0 1,1 150,0 a 75,75 0 1,1 -150,0" fill="transparent" />
-                <text fill="var(--primary)" className="curved-svg-text">
-                  <textPath xlinkHref="#circlePath" startOffset="0%">
-                    🔥 MOST RENTED THIS WEEK • MOST RENTED THIS WEEK •
-                  </textPath>
-                </text>
-              </svg>
-            </div>
+            <div className="hero-car-glow" aria-hidden="true"></div>
+            <div className="hero-inner-circle" aria-hidden="true"></div>
             <img src="/cars/thar.png" alt="Mahindra Thar rental" className="hero-car-img" />
+            <div className="hero-car-floating-badge">
+              <Award size={14} />
+              <span>Most Requested This Week</span>
+            </div>
           </div>
         </div>
       </section>
@@ -96,10 +115,10 @@ export default function Home() {
           <p className="section-sub">Renting a car has never been easier</p>
           <div className="how-steps">
             {[
-              { step: '01', icon: <Search size={28} />, title: 'Choose Your Car', desc: 'Browse our fleet and pick the perfect rental for your trip.' },
-              { step: '02', icon: <Calendar size={28} />, title: 'Pick Your Dates', desc: 'Select pickup date, return date, and your preferred location.' },
-              { step: '03', icon: <Car size={28} />, title: 'Drive & Enjoy', desc: 'Collect your car, hit the road, and return it hassle-free.' },
-              { step: '04', icon: <Phone size={28} />, title: '24/7 Support', desc: 'Our team is always available if you need help on the road.' },
+              { step: '01', icon: <Search size={24} strokeWidth={1.8} />, title: 'Choose Your Car', desc: 'Browse our fleet and pick the perfect rental for your trip.' },
+              { step: '02', icon: <Calendar size={24} strokeWidth={1.8} />, title: 'Pick Your Dates', desc: 'Select pickup date, return date, and your preferred location.' },
+              { step: '03', icon: <Car size={24} strokeWidth={1.8} />, title: 'Drive & Enjoy', desc: 'Collect your car, hit the road, and return it hassle-free.' },
+              { step: '04', icon: <PhoneCall size={24} strokeWidth={1.8} />, title: '24/7 Support', desc: 'Our team is always available if you need help on the road.' },
             ].map(s => (
               <div key={s.step} className="how-step card">
                 <div className="hs-number">{s.step}</div>
@@ -119,10 +138,10 @@ export default function Home() {
           <p className="section-sub">Trusted by thousands of renters across India</p>
           <div className="features-grid">
             {[
-              { icon: <Zap size={28} />, title: 'Instant Booking', desc: 'Book your rental car in under 60 seconds with real-time availability.' },
-              { icon: <Shield size={28} />, title: 'Fully Insured', desc: 'Every rental includes comprehensive motor insurance coverage.' },
-              { icon: <MapPin size={28} />, title: 'GPS & Roadside Aid', desc: 'All cars come with GPS navigation and 24/7 roadside assistance.' },
-              { icon: <Headphones size={28} />, title: '24/7 Support', desc: 'Our customer care team is available around the clock for you.' },
+              { icon: <Zap size={24} strokeWidth={1.8} />, title: 'Instant Booking', desc: 'Book your rental car in under 60 seconds with real-time availability.' },
+              { icon: <ShieldCheck size={24} strokeWidth={1.8} />, title: 'Fully Insured', desc: 'Every rental includes comprehensive motor insurance coverage.' },
+              { icon: <Compass size={24} strokeWidth={1.8} />, title: 'GPS & Roadside Aid', desc: 'All cars come with GPS navigation and 24/7 roadside assistance.' },
+              { icon: <Headphones size={24} strokeWidth={1.8} />, title: '24/7 Support', desc: 'Our customer care team is available around the clock for you.' },
             ].map(f => (
               <div key={f.title} className="feature-card card">
                 <div className="feature-icon">{f.icon}</div>
@@ -182,7 +201,6 @@ export default function Home() {
           </button>
         </div>
       </section>
-
     </main>
   );
 }

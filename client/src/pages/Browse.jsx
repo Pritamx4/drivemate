@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Search, SlidersHorizontal, Fuel, Users, Zap, ArrowRight, Plus, Minus } from 'lucide-react';
+import { Search, SlidersHorizontal, Fuel, Users, Settings2, ArrowRight, Plus, Minus } from 'lucide-react';
 import { useCars, formatINR } from '../context/CarContext';
 import './Browse.css';
 
@@ -116,8 +116,10 @@ export default function Browse() {
           </div>
 
           {filtered.length === 0 ? (
-            <div className="no-results">
-              <span>🔍</span>
+            <div className="no-results card">
+              <div className="no-results-icon">
+                <Search size={30} strokeWidth={1.7} />
+              </div>
               <h3>No cars found</h3>
               <p>Try adjusting your filters</p>
             </div>
@@ -137,7 +139,7 @@ export default function Browse() {
                     <div className="car-specs">
                       <span><Users size={14} /> {car.seats}</span>
                       <span><Fuel size={14} /> {car.fuel}</span>
-                      <span><Zap size={14} /> {car.transmission}</span>
+                      <span><Settings2 size={14} /> {car.transmission}</span>
                     </div>
                     <div className="car-tags">
                       {(car.tags || []).map(t => <span key={t} className="tag">{t}</span>)}

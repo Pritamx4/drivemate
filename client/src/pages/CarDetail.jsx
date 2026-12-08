@@ -1,17 +1,32 @@
 import { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { Users, Fuel, Zap, Bluetooth, MapPin, Camera, Thermometer, Wind, Calendar } from 'lucide-react';
+import {
+  Users,
+  Fuel,
+  Settings2,
+  Bluetooth,
+  Navigation,
+  Camera,
+  Thermometer,
+  Wind,
+  BatteryCharging,
+  Calendar,
+  Gauge,
+  RotateCcw,
+  AlertTriangle,
+  ArrowRight,
+} from 'lucide-react';
 import { useCars, formatINR } from '../context/CarContext';
 import { getTodayDate } from '../utils/date';
 import './CarDetail.css';
 
 const EXTRA_FEATURES = [
-  { icon: <Bluetooth size={18} />, label: 'Bluetooth' },
-  { icon: <MapPin size={18} />, label: 'GPS Navigation' },
-  { icon: <Camera size={18} />, label: 'Parking Camera' },
-  { icon: <Thermometer size={18} />, label: 'Heated Seats' },
-  { icon: <Wind size={18} />, label: 'Climate Control' },
-  { icon: <Zap size={18} />, label: 'Fast Charge' },
+  { icon: <Bluetooth size={17} />, label: 'Bluetooth' },
+  { icon: <Navigation size={17} />, label: 'GPS Navigation' },
+  { icon: <Camera size={17} />, label: 'Parking Camera' },
+  { icon: <Thermometer size={17} />, label: 'Heated Seats' },
+  { icon: <Wind size={17} />, label: 'Climate Control' },
+  { icon: <BatteryCharging size={17} />, label: 'Fast Charge' },
 ];
 
 export default function CarDetail() {
@@ -23,13 +38,13 @@ export default function CarDetail() {
   const [returnDate, setReturnDate] = useState('');
   const today = getTodayDate();
 
+  if (!car) return <div style={{ padding: '120px 24px', textAlign: 'center' }}>Car not found.</div>;
+
   const days = pickup && returnDate
     ? Math.max(1, Math.ceil((new Date(returnDate) - new Date(pickup)) / 86400000))
     : 1;
 
   const totalAmount = car.pricePerDay * days;
-
-  if (!car) return <div style={{ padding: '120px 24px', textAlign: 'center' }}>Car not found.</div>;
 
   const handlePickupChange = (e) => {
     const date = e.target.value;
@@ -57,7 +72,8 @@ export default function CarDetail() {
 
         {car.isAvailable === false && (
           <div className="unavail-banner">
-            ⚠️ This car is currently unavailable for rental. Please check back later or browse other cars.
+            <AlertTriangle size={18} />
+            <span>This car is currently unavailable for rental. Please check back later or browse other cars.</span>
           </div>
         )}
 
@@ -73,9 +89,9 @@ export default function CarDetail() {
               <h3>About This Rental</h3>
               <p>{car.desc}</p>
               <div className="rental-meta">
-                <span>📅 Min. age: {car.minAge}+</span>
-                <span>🛣️ {car.mileageLimit}</span>
-                <span>🔄 Free cancellation 24h before</span>
+                <span><Calendar size={15} /> Min. age: {car.minAge}+</span>
+                <span><Gauge size={15} /> {car.mileageLimit}</span>
+                <span><RotateCcw size={15} /> Free cancellation 24h before</span>
               </div>
             </div>
 
@@ -107,10 +123,10 @@ export default function CarDetail() {
 
               <div className="specs-grid">
                 {[
-                  { icon: <Users size={20} />, label: 'Seats', val: car.seats },
-                  { icon: <Zap size={20} />, label: 'Trans.', val: car.transmission },
-                  { icon: <Fuel size={20} />, label: 'Fuel', val: car.fuel },
-                  { icon: <MapPin size={20} />, label: 'Mileage', val: car.mileageLimit },
+                  { icon: <Users size={19} />, label: 'Seats', val: car.seats },
+                  { icon: <Settings2 size={19} />, label: 'Trans.', val: car.transmission },
+                  { icon: <Fuel size={19} />, label: 'Fuel', val: car.fuel },
+                  { icon: <Gauge size={19} />, label: 'Mileage', val: car.mileageLimit },
                 ].map(s => (
                   <div key={s.label} className="spec-box">
                     <div className="spec-icon">{s.icon}</div>
@@ -141,14 +157,20 @@ export default function CarDetail() {
                 <div className="ps-row total"><span>Total</span><span>{formatINR(totalAmount)}</span></div>
               </div>
 
-              <button className="btn-primary book-car-btn" disabled={car.isAvailable === false}
-                onClick={() => car.isAvailable !== false && navigate(`/booking/${car._id || car.id}`)}>
-                {car.isAvailable !== false ? '🚀 Book This Rental' : 'Currently Unavailable'}
+              <button
+                className="btn-primary book-car-btn"
+                disabled={car.isAvailable === false}
+                onClick={() => car.isAvailable !== false && navigate(`/booking/${car._id || car.id}`)}
+              >
+                {car.isAvailable !== false ? (
+                  <>Book This Rental <ArrowRight size={17} /></>
+                ) : (
+                  'Currently Unavailable'
+                )}
               </button>
             </div>
           </div>
         </div>
-
       </div>
     </main>
   );

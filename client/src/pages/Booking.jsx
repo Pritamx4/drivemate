@@ -1,6 +1,6 @@
 import { useParams, useNavigate } from 'react-router-dom';
 import { useState, useEffect } from 'react';
-import { CheckCircle, Car, CreditCard, Shield, RefreshCw, MessageCircle, Calendar } from 'lucide-react';
+import { CheckCircle2, Car, ShieldCheck, RotateCcw, MessageCircle, Calendar } from 'lucide-react';
 import { useCars, formatINR } from '../context/CarContext';
 import { getTodayDate } from '../utils/date';
 import './Booking.css';
@@ -147,9 +147,9 @@ export default function Booking() {
 
             <div className="trust-badges">
               {[
-                { icon: <RefreshCw size={15} />, label: 'Free Cancellation' },
-                { icon: <CheckCircle size={15} />, label: 'Instant WhatsApp Confirm' },
-                { icon: <Shield size={15} />, label: 'Safe & Trusted' },
+                { icon: <RotateCcw size={15} />, label: 'Free Cancellation' },
+                { icon: <CheckCircle2 size={15} />, label: 'Instant WhatsApp Confirm' },
+                { icon: <ShieldCheck size={15} />, label: 'Safe & Trusted' },
               ].map(b => (
                 <div key={b.label} className="trust-badge">
                   <span className="tb-icon">{b.icon}</span>

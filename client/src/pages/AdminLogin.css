@@ -1,7 +1,7 @@
 /* Admin Login Page */
 .adminlogin-page {
   min-height: 100vh;
-  background: var(--navy);
+  background: var(--bg);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -10,26 +10,32 @@
   overflow: hidden;
 }
 
+.al-theme-corner {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 10;
+}
+
 .adminlogin-page::before {
   content: '';
   position: absolute;
-  width: 600px; height: 600px;
+  width: 540px; height: 540px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(0, 212, 255, 0.07), transparent 70%);
-  top: -100px; left: -100px;
+  background: radial-gradient(circle, color-mix(in oklab, var(--accent) 10%, transparent), transparent 70%);
+  top: -120px; left: -120px;
   pointer-events: none;
 }
 
 .adminlogin-card {
-  background: var(--glass-bg);
-  backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--glass-border);
-  border-radius: 24px;
-  padding: 52px 44px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 46px 40px;
   width: 100%;
-  max-width: 430px;
+  max-width: 420px;
   text-align: center;
-  box-shadow: 0 40px 100px rgba(0,0,0,0.9), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  box-shadow: var(--shadow);
   position: relative;
 }
 
@@ -38,24 +44,26 @@
   align-items: center;
   justify-content: center;
   gap: 12px;
-  margin-bottom: 28px;
+  margin-bottom: 24px;
 }
 .al-logo-icon {
-  width: 52px; height: 52px;
-  background: var(--gradient-primary);
-  border-radius: 14px;
+  width: 48px; height: 48px;
+  background: var(--accent);
+  border-radius: 12px;
   display: flex; align-items: center; justify-content: center;
-  color: #fff;
-  box-shadow: 0 6px 22px rgba(0, 212, 255, 0.4);
+  color: var(--on-accent);
 }
 .al-brand {
-  font-size: 24px;
-  font-weight: 800;
+  font-family: var(--font-brand);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+  text-transform: uppercase;
 }
-.al-brand span { color: var(--primary); }
+.al-brand span { color: var(--accent); }
 
-.adminlogin-card h1 { font-size: 24px; font-weight: 800; margin-bottom: 6px; }
-.adminlogin-card p { color: #d1d1d1; font-size: 14px; margin-bottom: 32px; }
+.adminlogin-card h1 { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
+.adminlogin-card p { color: var(--muted); font-size: 14px; margin-bottom: 28px; }
 
 .al-form { text-align: left; display: flex; flex-direction: column; gap: 16px; }
 
@@ -63,25 +71,25 @@
 .al-field label {
   font-size: 12px;
   font-weight: 600;
-  color: #e0e0e0;
+  color: var(--muted);
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
 .al-field input {
   width: 100%;
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid var(--glass-border);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
   border-radius: 10px;
-  padding: 13px 16px;
-  color: var(--white);
+  padding: 12px 14px;
+  color: var(--text);
   font-size: 14px;
   outline: none;
-  transition: border-color 0.3s, box-shadow 0.3s;
+  transition: border-color var(--transition), box-shadow var(--transition);
   font-family: inherit;
 }
 .al-field input:focus {
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.12);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 14%, transparent);
 }
 
 .al-pass-wrap { position: relative; }
@@ -92,22 +100,25 @@
   transform: translateY(-50%);
   background: none;
   border: none;
-  color: #b0b0b0;
+  color: var(--muted);
   cursor: pointer;
   padding: 0;
   display: flex;
   align-items: center;
 }
-.al-eye:hover { color: var(--white); }
+.al-eye:hover { color: var(--text); }
 
 .al-error {
-  background: rgba(239,68,68,0.09);
-  border: 1px solid rgba(239,68,68,0.28);
-  color: #f87171;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: color-mix(in oklab, var(--danger) 10%, transparent);
+  border: 1px solid color-mix(in oklab, var(--danger) 28%, transparent);
+  color: var(--danger);
   border-radius: 10px;
   padding: 11px 14px;
   font-size: 13px;
-  text-align: center;
 }
 
 .al-btn {
@@ -123,22 +134,23 @@
 .al-spinner {
   width: 18px; height: 18px;
   border: 2px solid rgba(255,255,255,0.3);
-  border-top-color: #fff;
+  border-top-color: currentColor;
   border-radius: 50%;
   animation: spin 0.7s linear infinite;
   display: inline-block;
 }
-@keyframes spin { to { transform: rotate(360deg); } }
 
 .al-back-link {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   margin-top: 20px;
   font-size: 13px;
-  color: #b0b0b0;
+  color: var(--muted);
   background: none;
   border: none;
   cursor: pointer;
   font-family: inherit;
-  transition: color 0.2s;
+  transition: color var(--transition);
 }
-.al-back-link:hover { color: var(--primary); }
+.al-back-link:hover { color: var(--accent); }
