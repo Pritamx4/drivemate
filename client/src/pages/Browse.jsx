@@ -93,7 +93,7 @@ export default function Browse() {
             </label>
           </div>
 
-            <button className="btn-primary w-full"
+            <button className="btn-outline w-full"
               onClick={() => { setActiveCategory('All'); setMaxPrice(15000); setTransmission('All'); }}>
               Reset Filters
             </button>

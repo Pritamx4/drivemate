@@ -42,7 +42,7 @@ const getImageUrl = (image) => {
 };
 
 export default function AdminPanel() {
-  const { cars, loading, addCar, removeCar, updateCar, toggleAvailability } = useCars();
+  const { cars, loading, addCar, removeCar, updateCar, toggleAvailability, refreshCars } = useCars();
   const navigate = useNavigate();
   const [showAdd, setShowAdd] = useState(false);
   const [form, setForm] = useState(EMPTY_FORM);
@@ -131,6 +131,7 @@ export default function AdminPanel() {
       });
       if (res.ok) {
         setBookings(bookings.map(b => b._id === id ? { ...b, status: newStatus } : b));
+        refreshCars();
         showSuccess(`Booking marked as ${newStatus}`);
         setAdminError('');
       } else {
@@ -306,22 +307,22 @@ export default function AdminPanel() {
 
         {/* Conditional Content: Table or Booking Log */}
         {activeTab === 'bookings' ? (
-          <div className="admin-table-wrap card">
+          <div className="admin-table-wrap card" tabIndex={0} role="region" aria-label="Booking requests table">
             <table className="admin-table">
               <thead>
                 <tr>
-                  <th>Booking ID</th>
-                  <th>Customer</th>
-                  <th>Car</th>
-                  <th>Rental Dates</th>
-                  <th>Total</th>
-                  <th>Status</th>
+                  <th scope="col">Booking ID</th>
+                  <th scope="col">Customer</th>
+                  <th scope="col">Car</th>
+                  <th scope="col">Rental Dates</th>
+                  <th scope="col">Total</th>
+                  <th scope="col">Status</th>
                 </tr>
               </thead>
               <tbody>
                 {bookings.map(b => (
                   <tr key={b._id}>
-                    <td data-label="ID" className="car-cell"><div className="car-cell-name">#{b._id.slice(-6).toUpperCase()}</div></td>
+                    <td data-label="ID"><div className="car-cell-name">#{b._id.slice(-6).toUpperCase()}</div></td>
                     <td data-label="Customer">
                       <div>
                         <div className="car-cell-name">{b.fullName}</div>
@@ -356,26 +357,28 @@ export default function AdminPanel() {
             {bookingsLoading && <div className="table-empty">Loading bookings...</div>}
           </div>
         ) : (
-          <div className="admin-table-wrap card">
+          <div className="admin-table-wrap card" tabIndex={0} role="region" aria-label="Fleet management table">
             <table className="admin-table">
               <thead>
                 <tr>
-                  <th>Car</th>
-                  <th>Category</th>
-                  <th>Price/Day</th>
-                  <th>Status</th>
-                  <th>Actions</th>
+                  <th scope="col">Car</th>
+                  <th scope="col">Category</th>
+                  <th scope="col">Price/Day</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Actions</th>
                 </tr>
               </thead>
               <tbody>
                 {filteredCars.map(car => (
                   <tr key={car.id} className={!car.isAvailable ? 'row-unavail' : ''}>
-                    <td data-label="Car" className="car-cell">
-                      <img src={car.image} alt={car.name} className="table-car-img" />
-                      <div>
-                        <div className="car-cell-name">{car.name}</div>
-                        <div className="car-cell-sub">
-                          {[car.seats + ' seats', car.fuel, car.transmission].filter(Boolean).join(' · ')}
+                    <td data-label="Car">
+                      <div className="car-cell">
+                        <img src={car.image} alt={car.name} className="table-car-img" />
+                        <div>
+                          <div className="car-cell-name">{car.name}</div>
+                          <div className="car-cell-sub">
+                            {[car.seats + ' seats', car.fuel, car.transmission].filter(Boolean).join(' · ')}
+                          </div>
                         </div>
                       </div>
                     </td>
@@ -419,26 +422,28 @@ export default function AdminPanel() {
                         {car.isAvailable ? '● Available' : '● Unavailable'}
                       </span>
                     </td>
-                    <td data-label="Actions" className="actions-cell">
-                      <button
-                        className={`icon-btn ${car.isAvailable ? 'hide-btn' : 'show-btn'}`}
-                        title={car.isAvailable ? 'Mark Unavailable' : 'Mark Available'}
-                        onClick={async () => {
-                          const updated = await toggleAvailability(car.id);
-                          if (updated) {
-                            showSuccess(`${car.name} marked as ${car.isAvailable ? 'unavailable' : 'available'}.`);
-                            setAdminError('');
-                          } else {
-                            setAdminError('Failed to update car availability');
-                          }
-                        }}
-                      >
-                        {car.isAvailable ? <EyeOff size={16} /> : <Eye size={16} />}
-                      </button>
-                      <button className="icon-btn delete-btn" title="Remove Car"
-                        onClick={() => setDeleteConfirm(car.id)}>
-                        <Trash2 size={16} />
-                      </button>
+                    <td data-label="Actions">
+                      <div className="actions-cell">
+                        <button
+                          className={`icon-btn ${car.isAvailable ? 'hide-btn' : 'show-btn'}`}
+                          title={car.isAvailable ? 'Mark Unavailable' : 'Mark Available'}
+                          onClick={async () => {
+                            const updated = await toggleAvailability(car.id);
+                            if (updated) {
+                              showSuccess(`${car.name} marked as ${car.isAvailable ? 'unavailable' : 'available'}.`);
+                              setAdminError('');
+                            } else {
+                              setAdminError('Failed to update car availability');
+                            }
+                          }}
+                        >
+                          {car.isAvailable ? <EyeOff size={16} /> : <Eye size={16} />}
+                        </button>
+                        <button className="icon-btn delete-btn" title="Remove Car"
+                          onClick={() => setDeleteConfirm(car.id)}>
+                          <Trash2 size={16} />
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 ))}

@@ -101,7 +101,13 @@
 .detail-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 20px; }
 .detail-car-name { font-size: 26px; font-weight: 800; margin-bottom: 6px; }
 .detail-price-tag { text-align: right; flex-shrink: 0; }
-.dp-price { font-family: var(--font-tech); font-size: 32px; font-weight: 800; color: var(--accent); }
+.dp-price {
+  font-family: var(--font-main);
+  font-variant-numeric: tabular-nums;
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--accent);
+}
 .dp-per { font-size: 14px; color: var(--muted); }
 
 .specs-grid {

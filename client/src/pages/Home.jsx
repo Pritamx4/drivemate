@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   Search,
   Compass,
@@ -12,18 +12,34 @@ import {
   Award,
 } from 'lucide-react';
 import { useCars, formatINR } from '../context/CarContext';
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { getTodayDate } from '../utils/date';
 import './Home.css';
 
 export default function Home() {
   const navigate = useNavigate();
-  const { cars } = useCars();
+  const { cars, loading } = useCars();
   const [pickup, setPickup] = useState('');
   const [returnDate, setReturnDate] = useState('');
   const today = getTodayDate();
 
   const featured = cars.filter(c => c.available).slice(0, 3);
+
+  const mostBookedCar = useMemo(() => {
+    if (!cars.length) return null;
+    return cars.reduce((best, car) => {
+      if (!best) return car;
+      const carCount = car.bookingCount || 0;
+      const bestCount = best.bookingCount || 0;
+      if (carCount !== bestCount) {
+        return carCount > bestCount ? car : best;
+      }
+      if (car.available !== best.available) {
+        return car.available ? car : best;
+      }
+      return best;
+    }, null);
+  }, [cars]);
 
   const handleSearch = (e) => {
     e.preventDefault();
@@ -96,15 +112,43 @@ export default function Home() {
             </form>
           </div>
 
-          <div className="hero-car-image animate-fade">
-            <div className="hero-car-glow" aria-hidden="true"></div>
-            <div className="hero-inner-circle" aria-hidden="true"></div>
-            <img src="/cars/thar.png" alt="Mahindra Thar rental" className="hero-car-img" />
-            <div className="hero-car-floating-badge">
-              <Award size={14} />
-              <span>Most Requested This Week</span>
+          {mostBookedCar ? (
+            <Link
+              to={`/cars/${mostBookedCar.id}`}
+              className="hero-car-image animate-fade"
+              aria-label={`View ${mostBookedCar.name}`}
+            >
+              <div className="hero-car-glow" aria-hidden="true"></div>
+              <div className="hero-inner-circle" aria-hidden="true"></div>
+              <img
+                src={mostBookedCar.image}
+                alt={`${mostBookedCar.name} rental`}
+                className="hero-car-img"
+              />
+              <div className="hero-car-floating-badge">
+                <Award size={14} />
+                <span>
+                  {mostBookedCar.bookingCount > 0
+                    ? `Most Booked · ${mostBookedCar.name}`
+                    : `Featured · ${mostBookedCar.name}`}
+                </span>
+              </div>
+            </Link>
+          ) : (
+            <div className="hero-car-image animate-fade">
+              <div className="hero-car-glow" aria-hidden="true"></div>
+              <div className="hero-inner-circle" aria-hidden="true"></div>
+              {loading ? (
+                <div className="hero-car-img hero-car-placeholder" aria-hidden="true" />
+              ) : (
+                <img src="/cars/thar.png" alt="Featured rental car" className="hero-car-img" />
+              )}
+              <div className="hero-car-floating-badge">
+                <Award size={14} />
+                <span>Most Requested This Week</span>
+              </div>
             </div>
-          </div>
+          )}
         </div>
       </section>
 

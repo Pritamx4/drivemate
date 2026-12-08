@@ -52,7 +52,13 @@
 }
 .sl-divider { height: 1px; background: var(--border); margin: 12px 0; }
 .sl-total { color: var(--text) !important; font-weight: 700 !important; font-size: 16px !important; margin-bottom: 0 !important; }
-.sl-total-amount { font-family: var(--font-tech); color: var(--accent) !important; font-size: 20px !important; font-weight: 800 !important; }
+.sl-total-amount {
+  font-family: var(--font-main);
+  font-variant-numeric: tabular-nums;
+  color: var(--accent) !important;
+  font-size: 20px !important;
+  font-weight: 800 !important;
+}
 
 .wa-info-box {
   display: flex;

@@ -1,11 +1,28 @@
 import Car from '../models/Car.js';
+import Booking from '../models/Booking.js';
 
 // @desc    Get all cars
 // @route   GET /api/cars
 export const getCars = async (req, res) => {
   try {
-    const cars = await Car.find({});
-    res.json(cars);
+    const [cars, bookingCounts] = await Promise.all([
+      Car.find({}).lean(),
+      Booking.aggregate([
+        { $match: { status: { $ne: 'Cancelled' } } },
+        { $group: { _id: '$carId', count: { $sum: 1 } } },
+      ]),
+    ]);
+
+    const countMap = new Map(
+      bookingCounts.map(entry => [String(entry._id), entry.count])
+    );
+
+    const carsWithCounts = cars.map(car => ({
+      ...car,
+      bookingCount: countMap.get(String(car._id)) || 0,
+    }));
+
+    res.json(carsWithCounts);
   } catch (error) {
     res.status(500).json({ message: error.message });
   }

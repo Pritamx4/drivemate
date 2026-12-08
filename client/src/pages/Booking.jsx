@@ -8,7 +8,7 @@ import './Booking.css';
 export default function Booking() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { cars } = useCars();
+  const { cars, refreshCars } = useCars();
   const car = cars.find(c => (c._id && String(c._id) === id) || (c.id && String(c.id) === id)) || cars[0];
 
   const [form, setForm] = useState({
@@ -75,6 +75,7 @@ export default function Booking() {
       const data = await res.json();
 
       if (res.ok) {
+        refreshCars();
         // Build the WhatsApp message with all booking details
         const msg = [
           `🚗 *New Car Rental Request — DriveMate*`,
